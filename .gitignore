@@ -7,5 +7,5 @@ sdist
 BinaryHeap-*.tar.gz
 
 # profiles and benchmark logs
-profile-*.html
+benchmark/profiles/
 benchmark/*.log
