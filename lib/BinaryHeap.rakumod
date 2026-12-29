@@ -87,7 +87,7 @@ role GenHeap[&infix:<tops>] does Iterable is export {
 
         # shorten descent until the last node can hold the value of the first
         my $value = $node;
-        while $depth > 0 && $value tops @!descent[$depth] {
+        while $value tops @!descent[$depth] {
             $depth--;
         }
 
