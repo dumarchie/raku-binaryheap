@@ -140,8 +140,8 @@ role GenHeap[&infix:<tops>] does Iterable is export {
         $!elems > 0 ?? self.extract-one !! self.WHAT.pop;
     }
     method extract-one() is implementation-detail {
-        my $value = @!array[--$!elems]:delete;
-        $!elems > 0 ?? self!swap($value) !! $value;
+        my $value = @!array.pop;
+        --$!elems > 0 ?? self!swap($value) !! $value;
     }
     method !swap(Mu $new) {
         my $node := @!array[0];
