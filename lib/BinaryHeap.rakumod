@@ -361,12 +361,12 @@ no child node has a priority that tops the priority of its parent. It should
 return C<True> if and only if the left operand has a strictly higher priority
 than the right operand.
 
-For example, the following class implements a min-heap that compares nodes by a
+For example, the following class defines a min-heap that compares nodes by a
 numeric property:
 
     my class OfferHeap does GenHeap[*.value < *.value] { }
 
-See the implementations of C<MaxHeap> and C<MinHeap> for examples of heaps that
+See the definitions of C<MaxHeap> and C<MinHeap> for examples of heaps that
 support non-numeric comparisons.
 
 =head2 class MaxHeap
