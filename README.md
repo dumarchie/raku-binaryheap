@@ -39,7 +39,13 @@ role GenHeap
 
     role GenHeap[&infix:<tops>] does Iterable { }
 
-Implements the heap data structure. Infix `tops` defines the heap invariant: no child node has a priority that tops the priority of its parent. See the implementations of `MaxHeap` and `MinHeap` for examples.
+Implements the heap data structure. Infix `tops` defines the heap invariant: no child node has a priority that tops the priority of its parent. It should return `True` if and only if the left operand has a strictly higher priority than the right operand.
+
+For example, the following class implements a min-heap that compares nodes by a numeric property:
+
+    my class OfferHeap does GenHeap[*.value < *.value] { }
+
+See the implementations of `MaxHeap` and `MinHeap` for examples of heaps that support non-numeric comparisons.
 
 class MaxHeap
 -------------
