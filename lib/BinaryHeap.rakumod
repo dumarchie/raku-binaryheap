@@ -137,16 +137,16 @@ role GenHeap[&infix:<tops>] does Iterable is export {
         fail X::Cannot::Empty.new(:action<pop>, :what(self.^name));
     }
     multi method pop(GenHeap:D:) {
-        $!elems > 0 ?? self.extract-one !! self.WHAT.pop;
+        $!elems > 0 ?? self!pop !! self.WHAT.pop;
     }
-    method extract-one() is implementation-detail {
-        my $value = @!array.pop;
-        --$!elems > 0 ?? self!swap($value) !! $value;
+    method !pop() {
+        my \value = @!array.pop;
+        --$!elems > 0 ?? self!swap(value) !! value;
     }
-    method !swap(Mu $new) {
+    method !swap(Mu \new) {
         my $node := @!array[0];
         my $value = $node;
-        $node = $new;
+        $node = new;
         self!sift-down(0);
         $value;
     }
@@ -154,9 +154,10 @@ role GenHeap[&infix:<tops>] does Iterable is export {
     # Extract a Seq of values from a heap
     my class Extractor does Iterator {
         has $.heap;
-        method pull-one() {
-            $!heap ?? $!heap.extract-one !! IterationEnd;
-        }
+        method pull-one() { $!heap.extract-one }
+    }
+    method extract-one() is implementation-detail {
+        $!elems > 0 ?? self!pop !! IterationEnd;
     }
 
     proto method extract(|) {*}

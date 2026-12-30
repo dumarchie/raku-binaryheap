@@ -1,3 +1,10 @@
+2.1.4 2026-12-30
+    - Performance improvements:
+        - make extract 22% faster
+        - make pop 20% faster
+        - make replace 13% faster
+        - make heapify 9% faster
+        - make heapsort 7% faster
 2.1.3 2026-11-27
     - Allow timely garbage collection of popped values
     - Don't re-heapify when cloning 
