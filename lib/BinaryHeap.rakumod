@@ -80,10 +80,11 @@ role GenHeap[&infix:<tops>] does Iterable is export {
             }
         }
 
-        # at the deepest level there may be only one child
-        if $pos == $end {
-            @!descent.BIND-POS(++$depth, @!array[$pos]);
-        }
+        # at the deepest level there may be only one child;
+        # otherwise free object that may have been extracted from the heap
+        $pos == $end
+          ?? @!descent.BIND-POS(++$depth, @!array[$pos])
+          !! @!descent.BIND-POS($depth + 1, Nil);
 
         # shorten descent until the last node can hold the value of the first
         my $value = $node;
